@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+@theme {
+  /* Spice-market palette */
+  --color-ink: #17130F;
+  --color-ink-soft: #201A14;
+  --color-surface: #241E17;
+  --color-surface-raised: #2E2720;
+  --color-surface-line: #3A3025;
+
+  --color-turmeric: #D89A1E;
+  --color-turmeric-soft: #F0C05A;
+  --color-cardamom: #74905F;
+  --color-cardamom-soft: #97B380;
+  --color-chili: #B33B22;
+  --color-chili-soft: #D65B3C;
+
+  --color-cream: #F3E9D3;
+  --color-cream-muted: #C3B69A;
+  --color-cream-faint: #8A7F6B;
+
+  --font-display: "Bricolage Grotesque", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@layer components {
+  .input {
+    width: 100%;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-surface-line);
+    border-radius: 0.5rem;
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+    color: var(--color-cream);
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+  .input::placeholder {
+    color: var(--color-cream-faint);
+  }
+  .input:focus {
+    border-color: color-mix(in srgb, var(--color-turmeric) 50%, transparent);
+  }
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ticket / stub notches used on order + receipt cards */
+.ticket-edge {
+  position: relative;
+}
+
+.ticket-edge::before,
+.ticket-edge::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--color-ink);
+  border-radius: 999px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ticket-edge::before {
+  left: -8px;
+}
+
+.ticket-edge::after {
+  right: -8px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-line);
+  border-radius: 999px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s ease-out both;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+/* ---- Light theme override (Settings → Theme) ---- */
+[data-theme="light"] {
+  --color-ink: #FBF7F0;
+  --color-ink-soft: #F4EDDE;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #F7F1E4;
+  --color-surface-line: #E4D8C0;
+
+  --color-cream: #241E17;
+  --color-cream-muted: #4A4030;
+  --color-cream-faint: #7C6F55;
+}
+
+/* ---- Print mode: only #print-area (receipts / reports) is printed ---- */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #print-area,
+  #print-area * {
+    visibility: visible;
+  }
+  #print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    color: #17130F;
+    background: #ffffff;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
