@@ -6,7 +6,7 @@ export default function StatCard({ icon: Icon, label, value, sublabel, accent = 
   }[accent];
 
   return (
-    <div className="rounded-xl border border-surface-line bg-surface p-5 flex flex-col gap-3">
+    <div className="rounded-xl border border-surface-line bg-surface p-4 sm:p-5 flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <span className="text-xs uppercase tracking-wider text-cream-faint">{label}</span>
         {Icon && <Icon size={18} className={accentText} strokeWidth={2} />}

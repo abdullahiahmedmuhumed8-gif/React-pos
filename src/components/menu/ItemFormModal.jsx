@@ -80,7 +80,7 @@ export default function ItemFormModal({ initial, categories, defaultCategoryId, 
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1.5">
             <label className="text-xs uppercase tracking-wide text-cream-faint">
               Price (KES)
@@ -110,7 +110,7 @@ export default function ItemFormModal({ initial, categories, defaultCategoryId, 
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1.5">
             <label className="text-xs uppercase tracking-wide text-cream-faint">
               Cost <span className="normal-case text-cream-faint/70">(optional, for profit reports)</span>
@@ -147,7 +147,7 @@ export default function ItemFormModal({ initial, categories, defaultCategoryId, 
             Track stock for this item (Inventory)
           </label>
           {trackStock && (
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <label className="text-xs uppercase tracking-wide text-cream-faint">Current stock</label>
                 <input

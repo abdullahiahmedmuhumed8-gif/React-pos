@@ -43,7 +43,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="flex bg-ink min-h-screen">
+    <div className="flex flex-col md:flex-row bg-ink min-h-screen">
       <Sidebar />
 
       <div className="flex-1 min-w-0">
@@ -52,9 +52,9 @@ export default function Dashboard() {
           subtitle="Here's how service is going today"
         />
 
-        <main className="px-6 md:px-8 py-8 space-y-8 animate-fade-up">
+        <main className="px-4 sm:px-6 md:px-8 py-5 sm:py-8 space-y-8 animate-fade-up">
           {/* Stat row */}
-          <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <StatCard
               icon={Wallet}
               label="Sales today"
@@ -99,12 +99,12 @@ export default function Dashboard() {
 
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
             {/* Weekly sales */}
-            <section className="xl:col-span-2 rounded-xl border border-surface-line bg-surface p-6">
+            <section className="xl:col-span-2 rounded-xl border border-surface-line bg-surface p-4 sm:p-6">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="font-display text-lg font-semibold text-cream">Last 7 days</h2>
                 <span className="text-xs text-cream-faint">{settings.currency}</span>
               </div>
-              <div className="flex items-end justify-between gap-3 h-44">
+              <div className="flex items-end justify-between gap-1.5 sm:gap-3 h-36 sm:h-44">
                 {weekly.map((d) => (
                   <div key={d.key} className="flex flex-col items-center gap-2 flex-1">
                     <span className="text-xs font-mono text-cream-faint">
@@ -121,7 +121,7 @@ export default function Dashboard() {
             </section>
 
             {/* Best sellers */}
-            <section className="rounded-xl border border-surface-line bg-surface p-6">
+            <section className="rounded-xl border border-surface-line bg-surface p-4 sm:p-6">
               <h2 className="font-display text-lg font-semibold text-cream mb-5">Best selling products</h2>
               {best.length === 0 ? (
                 <p className="text-sm text-cream-faint">No completed sales yet.</p>
@@ -148,7 +148,7 @@ export default function Dashboard() {
           </div>
 
           {/* Recent orders */}
-          <section className="rounded-xl border border-surface-line bg-surface p-6">
+          <section className="rounded-xl border border-surface-line bg-surface p-4 sm:p-6">
             <div className="flex items-center justify-between mb-5">
               <h2 className="font-display text-lg font-semibold text-cream">Recent orders</h2>
               <button

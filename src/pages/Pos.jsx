@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Smartphone, Banknote, ShoppingBag, ArrowLeft, Check, Printer } from "lucide-react";
+import { Smartphone, Banknote, ShoppingBag, ArrowLeft, Check, Printer, X } from "lucide-react";
 import Sidebar from "../components/layout/Sidebar";
 import Topbar from "../components/layout/Topbar";
 import MenuItemCard from "../components/common/MenuItemCard";
@@ -35,6 +35,7 @@ export default function Pos() {
   const [phone, setPhone] = useState("");
   const [cashGiven, setCashGiven] = useState("");
   const [lastOrder, setLastOrder] = useState(null);
+  const [cartOpen, setCartOpen] = useState(false); // mobile-only cart drawer
 
   const { lines, addItem, decrementItem, removeItem, clearCart, subtotal } = useCart();
 
@@ -91,6 +92,7 @@ export default function Pos() {
     setCashGiven("");
     setCustomerId("walk-in");
     setStage("ordering");
+    setCartOpen(false);
   };
 
   const handlePrintReceipt = () => {
@@ -98,7 +100,7 @@ export default function Pos() {
   };
 
   return (
-    <div className="flex bg-ink min-h-screen">
+    <div className="flex flex-col md:flex-row bg-ink min-h-screen">
       <Sidebar />
 
       <div className="flex-1 min-w-0 flex flex-col">
@@ -106,7 +108,7 @@ export default function Pos() {
 
         <div className="flex-1 flex min-h-0">
           {/* Main ordering area */}
-          <main className="flex-1 min-w-0 px-6 md:px-8 py-6 overflow-y-auto">
+          <main className="flex-1 min-w-0 px-4 sm:px-6 md:px-8 py-4 sm:py-6 pb-24 lg:pb-6 overflow-y-auto">
             {/* Channel + customer selector */}
             <div className="flex flex-wrap items-center gap-2 mb-6">
               {CHANNELS.map((c) => (
@@ -185,11 +187,34 @@ export default function Pos() {
             )}
           </main>
 
-          {/* Cart / checkout panel */}
-          <aside className="hidden lg:flex flex-col w-96 shrink-0 border-l border-surface-line bg-ink-soft">
+          {/* Mobile-only floating trigger to open the cart/checkout drawer */}
+          {!cartOpen && lines.length > 0 && (
+            <button
+              onClick={() => setCartOpen(true)}
+              className="lg:hidden fixed bottom-4 left-4 right-4 z-30 flex items-center justify-between gap-3 rounded-xl bg-turmeric text-ink px-5 py-3.5 shadow-lg font-display font-semibold"
+            >
+              <span className="flex items-center gap-2 text-sm">
+                <ShoppingBag size={16} />
+                View order ({lines.length})
+              </span>
+              <span className="font-mono">{formatMoney(total, settings.currency)}</span>
+            </button>
+          )}
+
+          {/* Cart / checkout panel — fixed full-screen drawer on mobile, static side panel on desktop */}
+          <aside
+            className={`${cartOpen ? "flex" : "hidden"} lg:flex flex-col fixed lg:static inset-0 z-40 lg:z-auto h-full lg:h-auto w-full lg:w-96 shrink-0 border-l border-surface-line bg-ink-soft relative`}
+          >
+            <button
+              onClick={() => setCartOpen(false)}
+              className="lg:hidden absolute top-4 right-4 z-10 w-9 h-9 rounded-lg border border-surface-line bg-surface flex items-center justify-center text-cream-faint hover:text-cream transition-colors"
+            >
+              <X size={16} />
+            </button>
+
             {stage === "ordering" && (
               <>
-                <div className="px-6 py-5 border-b border-surface-line flex items-center justify-between">
+                <div className="px-6 pr-16 lg:pr-6 py-5 border-b border-surface-line flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <ShoppingBag size={18} className="text-turmeric-soft" />
                     <h2 className="font-display font-semibold text-cream">Current order</h2>
@@ -247,7 +272,7 @@ export default function Pos() {
 
             {stage === "payment" && (
               <>
-                <div className="px-6 py-5 border-b border-surface-line flex items-center gap-3">
+                <div className="px-6 pr-16 lg:pr-6 py-5 border-b border-surface-line flex items-center gap-3">
                   <button
                     onClick={() => setStage("ordering")}
                     className="text-cream-faint hover:text-cream transition-colors"

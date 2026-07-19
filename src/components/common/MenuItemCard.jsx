@@ -2,7 +2,7 @@ export default function MenuItemCard({ item, onAdd }) {
   return (
     <button
       onClick={() => onAdd(item)}
-      className="group text-left rounded-xl border border-surface-line bg-surface p-4 hover:border-turmeric/40 hover:bg-surface-raised transition-colors flex flex-col gap-3"
+      className="group text-left rounded-xl border border-surface-line bg-surface p-3 sm:p-4 hover:border-turmeric/40 hover:bg-surface-raised transition-colors flex flex-col gap-2 sm:gap-3"
     >
       <div className="flex items-start justify-between">
         <span className="text-3xl leading-none">{item.image}</span>

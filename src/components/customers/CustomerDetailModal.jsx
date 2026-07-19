@@ -50,7 +50,7 @@ export default function CustomerDetailModal({ customer, onClose, onAdjustBalance
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="rounded-lg border border-surface-line bg-surface p-4">
               <p className="text-xs text-cream-faint">Lifetime spend</p>
               <p className="font-display text-lg font-semibold text-cream mt-1">

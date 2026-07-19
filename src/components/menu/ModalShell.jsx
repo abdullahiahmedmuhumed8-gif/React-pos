@@ -17,7 +17,7 @@ export default function ModalShell({ title, subtitle, onClose, children, wide = 
           </div>
           <button
             onClick={onClose}
-            className="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-cream-faint hover:text-cream hover:bg-surface transition-colors"
+            className="shrink-0 w-9 h-9 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-cream-faint hover:text-cream hover:bg-surface transition-colors"
           >
             <X size={18} />
           </button>

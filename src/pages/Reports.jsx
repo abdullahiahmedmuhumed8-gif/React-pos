@@ -100,16 +100,16 @@ export default function Reports() {
   };
 
   return (
-    <div className="flex bg-ink min-h-screen">
+    <div className="flex flex-col md:flex-row bg-ink min-h-screen">
       <Sidebar />
 
       <div className="flex-1 min-w-0 flex flex-col">
         <Topbar title="Reports" subtitle="Sales, profit & performance" />
 
-        <main className="flex-1 min-w-0 px-6 md:px-8 py-6 overflow-y-auto">
+        <main className="flex-1 min-w-0 px-4 sm:px-6 md:px-8 py-4 sm:py-6 overflow-y-auto">
           {/* Toolbar */}
           <div className="no-print flex flex-col sm:flex-row sm:items-center gap-3 mb-6">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <input
                 type="date"
                 value={from}
@@ -135,7 +135,7 @@ export default function Reports() {
                 </button>
               )}
             </div>
-            <div className="flex items-center gap-2 sm:ml-auto">
+            <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
               <button
                 onClick={handleExportCSV}
                 className="flex items-center gap-1.5 text-sm px-3.5 py-2 rounded-lg border border-surface-line text-cream-faint hover:text-cream hover:border-turmeric/40 transition-colors"
@@ -186,7 +186,7 @@ export default function Reports() {
 
             {tab === "overview" && (
               <div className="space-y-6">
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                   <SummaryCard label="Revenue" value={formatMoney(totalRevenue, settings.currency)} />
                   <SummaryCard label="Orders" value={completed.length} />
                   <SummaryCard label="Avg. order" value={formatMoney(avgOrder, settings.currency)} />
@@ -243,7 +243,7 @@ export default function Reports() {
             )}
 
             {tab === "profit" && (
-              <div className="max-w-md space-y-1.5 rounded-xl border border-surface-line bg-surface p-6">
+              <div className="max-w-md space-y-1.5 rounded-xl border border-surface-line bg-surface p-4 sm:p-6">
                 <Row label="Revenue" value={formatMoney(profit.revenue, settings.currency)} />
                 <Row label="Cost of goods sold" value={`-${formatMoney(profit.cogs, settings.currency)}`} />
                 <Row label="Gross profit" value={formatMoney(profit.grossProfit, settings.currency)} bold />
@@ -297,15 +297,15 @@ export default function Reports() {
                 </form>
                 {expenseError && <p className="text-xs text-chili-soft">{expenseError}</p>}
 
-                <div className="rounded-xl border border-surface-line bg-surface overflow-hidden">
-                  <table className="w-full text-sm">
+                <div className="rounded-xl border border-surface-line bg-surface overflow-x-auto">
+                  <table className="w-full min-w-[480px] text-sm">
                     <thead>
                       <tr className="border-b border-surface-line text-left text-xs uppercase tracking-wide text-cream-faint">
-                        <th className="px-5 py-3 font-medium">Date</th>
-                        <th className="px-5 py-3 font-medium">Category</th>
-                        <th className="px-5 py-3 font-medium">Amount</th>
-                        <th className="px-5 py-3 font-medium hidden sm:table-cell">Note</th>
-                        <th className="px-5 py-3 no-print" />
+                        <th className="px-3 sm:px-5 py-3 font-medium">Date</th>
+                        <th className="px-3 sm:px-5 py-3 font-medium">Category</th>
+                        <th className="px-3 sm:px-5 py-3 font-medium">Amount</th>
+                        <th className="px-3 sm:px-5 py-3 font-medium hidden sm:table-cell">Note</th>
+                        <th className="px-3 sm:px-5 py-3 no-print" />
                       </tr>
                     </thead>
                     <tbody>
@@ -318,13 +318,13 @@ export default function Reports() {
                       ) : (
                         expenses.map((e) => (
                           <tr key={e.id} className="border-b border-surface-line last:border-b-0">
-                            <td className="px-5 py-3 text-cream-faint">{formatDate(e.date)}</td>
-                            <td className="px-5 py-3 text-cream">{e.category}</td>
-                            <td className="px-5 py-3 font-mono text-chili-soft">
+                            <td className="px-3 sm:px-5 py-3 text-cream-faint">{formatDate(e.date)}</td>
+                            <td className="px-3 sm:px-5 py-3 text-cream">{e.category}</td>
+                            <td className="px-3 sm:px-5 py-3 font-mono text-chili-soft">
                               -{formatMoney(e.amount, settings.currency)}
                             </td>
-                            <td className="px-5 py-3 text-cream-faint hidden sm:table-cell">{e.note || "—"}</td>
-                            <td className="px-5 py-3 no-print text-right">
+                            <td className="px-3 sm:px-5 py-3 text-cream-faint hidden sm:table-cell">{e.note || "—"}</td>
+                            <td className="px-3 sm:px-5 py-3 no-print text-right">
                               <button
                                 onClick={() => deleteExpense(e.id)}
                                 className="text-cream-faint hover:text-chili-soft transition-colors"
@@ -396,9 +396,9 @@ function Row({ label, value, bold, accent }) {
 function BarChart({ data, title }) {
   const max = Math.max(1, ...data.map((d) => d.total));
   return (
-    <section className="rounded-xl border border-surface-line bg-surface p-6">
+    <section className="rounded-xl border border-surface-line bg-surface p-4 sm:p-6">
       <h2 className="font-display text-lg font-semibold text-cream mb-6">{title}</h2>
-      <div className="flex items-end justify-between gap-3 h-44">
+      <div className="flex items-end justify-between gap-1.5 sm:gap-3 h-36 sm:h-44">
         {data.map((d) => (
           <div key={d.key} className="flex flex-col items-center gap-2 flex-1">
             <span className="text-xs font-mono text-cream-faint">
@@ -421,12 +421,12 @@ function SimpleTable({ rows, columns, currency }) {
     return <p className="text-sm text-cream-faint">No data for this range yet.</p>;
   }
   return (
-    <div className="rounded-xl border border-surface-line bg-surface overflow-hidden">
-      <table className="w-full text-sm">
+    <div className="rounded-xl border border-surface-line bg-surface overflow-x-auto">
+      <table className="w-full min-w-[480px] text-sm">
         <thead>
           <tr className="border-b border-surface-line text-left text-xs uppercase tracking-wide text-cream-faint">
             {columns.map((c) => (
-              <th key={c.key} className="px-5 py-3 font-medium">
+              <th key={c.key} className="px-3 sm:px-5 py-3 font-medium">
                 {c.label}
               </th>
             ))}
@@ -438,7 +438,7 @@ function SimpleTable({ rows, columns, currency }) {
               {columns.map((c) => (
                 <td
                   key={c.key}
-                  className={`px-5 py-3 ${c.money ? "font-mono text-cream" : "text-cream-faint"} ${
+                  className={`px-3 sm:px-5 py-3 ${c.money ? "font-mono text-cream" : "text-cream-faint"} ${
                     c.capitalize ? "capitalize" : ""
                   }`}
                 >

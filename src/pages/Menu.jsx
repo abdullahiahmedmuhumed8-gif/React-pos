@@ -85,13 +85,13 @@ export default function Menu() {
   const itemCountFor = (categoryId) => items.filter((i) => i.categoryId === categoryId).length;
 
   return (
-    <div className="flex bg-ink min-h-screen">
+    <div className="flex flex-col md:flex-row bg-ink min-h-screen">
       <Sidebar />
 
       <div className="flex-1 min-w-0 flex flex-col">
         <Topbar title="Menu" subtitle="Manage categories and items" />
 
-        <main className="flex-1 min-w-0 px-6 md:px-8 py-6 overflow-y-auto">
+        <main className="flex-1 min-w-0 px-4 sm:px-6 md:px-8 py-4 sm:py-6 overflow-y-auto">
           {/* Category tabs */}
           <div className="flex items-center gap-2 mb-4 overflow-x-auto pb-1">
             {categories.map((c) => (
@@ -118,7 +118,7 @@ export default function Menu() {
                 <button
                   onClick={() => setCategoryModal(c)}
                   title="Edit category"
-                  className="w-8 h-8 flex items-center justify-center rounded-md text-cream-faint hover:text-turmeric-soft hover:bg-surface transition-colors"
+                  className="w-9 h-9 sm:w-8 sm:h-8 flex items-center justify-center rounded-md text-cream-faint hover:text-turmeric-soft hover:bg-surface transition-colors"
                 >
                   <Pencil size={13} />
                 </button>

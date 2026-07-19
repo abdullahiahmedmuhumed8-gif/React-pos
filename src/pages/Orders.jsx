@@ -66,13 +66,13 @@ export default function Orders() {
   const list = tab === "kitchen" ? [] : byTab[tab];
 
   return (
-    <div className="flex bg-ink min-h-screen">
+    <div className="flex flex-col md:flex-row bg-ink min-h-screen">
       <Sidebar />
 
       <div className="flex-1 min-w-0 flex flex-col">
         <Topbar title="Orders" subtitle="New, active, completed & cancelled orders" />
 
-        <main className="flex-1 min-w-0 px-6 md:px-8 py-6 overflow-y-auto">
+        <main className="flex-1 min-w-0 px-4 sm:px-6 md:px-8 py-4 sm:py-6 overflow-y-auto">
           {/* Toolbar */}
           <div className="flex flex-col sm:flex-row gap-3 mb-6">
             <div className="flex items-center gap-2 bg-surface border border-surface-line rounded-lg px-3 py-2.5 flex-1">

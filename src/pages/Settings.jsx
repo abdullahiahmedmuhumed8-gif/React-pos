@@ -109,13 +109,13 @@ export default function Settings() {
   };
 
   return (
-    <div className="flex bg-ink min-h-screen">
+    <div className="flex flex-col md:flex-row bg-ink min-h-screen">
       <Sidebar />
 
       <div className="flex-1 min-w-0 flex flex-col">
         <Topbar title="Settings" subtitle="Configure your restaurant, staff & system" />
 
-        <main className="flex-1 min-w-0 px-6 md:px-8 py-6 overflow-y-auto max-w-3xl">
+        <main className="flex-1 min-w-0 px-4 sm:px-6 md:px-8 py-4 sm:py-6 overflow-y-auto max-w-3xl">
           <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-1">
             {TABS.map((t) => (
               <button
@@ -167,7 +167,7 @@ export default function Settings() {
                 />
               </Field>
               <Field label="Logo">
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                   <div className="w-16 h-16 rounded-lg border border-surface-line bg-surface flex items-center justify-center overflow-hidden">
                     {settings.logo ? (
                       // eslint-disable-next-line jsx-a11y/alt-text
@@ -280,33 +280,33 @@ export default function Settings() {
                     Add staff
                   </button>
                 </div>
-                <div className="rounded-xl border border-surface-line bg-surface overflow-hidden">
-                  <table className="w-full text-sm">
+                <div className="rounded-xl border border-surface-line bg-surface overflow-x-auto">
+                  <table className="w-full min-w-[480px] text-sm">
                     <thead>
                       <tr className="border-b border-surface-line text-left text-xs uppercase tracking-wide text-cream-faint">
-                        <th className="px-5 py-3 font-medium">Name</th>
-                        <th className="px-5 py-3 font-medium">PIN</th>
-                        <th className="px-5 py-3 font-medium">Role</th>
-                        <th className="px-5 py-3 font-medium text-right">Actions</th>
+                        <th className="px-3 sm:px-5 py-3 font-medium">Name</th>
+                        <th className="px-3 sm:px-5 py-3 font-medium">PIN</th>
+                        <th className="px-3 sm:px-5 py-3 font-medium">Role</th>
+                        <th className="px-3 sm:px-5 py-3 font-medium text-right">Actions</th>
                       </tr>
                     </thead>
                     <tbody>
                       {users.map((u) => (
                         <tr key={u.id} className="border-b border-surface-line last:border-b-0">
-                          <td className="px-5 py-3 text-cream">{u.name}</td>
-                          <td className="px-5 py-3 font-mono text-cream-faint">{u.pin}</td>
-                          <td className="px-5 py-3 text-cream-faint">{u.role}</td>
-                          <td className="px-5 py-3">
+                          <td className="px-3 sm:px-5 py-3 text-cream">{u.name}</td>
+                          <td className="px-3 sm:px-5 py-3 font-mono text-cream-faint">{u.pin}</td>
+                          <td className="px-3 sm:px-5 py-3 text-cream-faint">{u.role}</td>
+                          <td className="px-3 sm:px-5 py-3">
                             <div className="flex items-center justify-end gap-1">
                               <button
                                 onClick={() => setUserModal(u)}
-                                className="w-8 h-8 rounded-lg flex items-center justify-center text-cream-faint hover:text-turmeric-soft hover:bg-surface-raised transition-colors"
+                                className="w-9 h-9 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-cream-faint hover:text-turmeric-soft hover:bg-surface-raised transition-colors"
                               >
                                 <Pencil size={14} />
                               </button>
                               <button
                                 onClick={() => setPendingDeleteUser(u)}
-                                className="w-8 h-8 rounded-lg flex items-center justify-center text-cream-faint hover:text-chili-soft hover:bg-surface-raised transition-colors"
+                                className="w-9 h-9 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-cream-faint hover:text-chili-soft hover:bg-surface-raised transition-colors"
                               >
                                 <Trash2 size={14} />
                               </button>
@@ -322,10 +322,10 @@ export default function Settings() {
               <div>
                 <h3 className="font-display font-semibold text-cream mb-4">Roles &amp; permissions</h3>
                 <div className="rounded-xl border border-surface-line bg-surface overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <table className="w-full min-w-[480px] text-sm">
                     <thead>
                       <tr className="border-b border-surface-line text-left text-xs uppercase tracking-wide text-cream-faint">
-                        <th className="px-5 py-3 font-medium sticky left-0 bg-surface">Permission</th>
+                        <th className="px-3 sm:px-5 py-3 font-medium sticky left-0 bg-surface">Permission</th>
                         {Object.keys(roles).map((r) => (
                           <th key={r} className="px-4 py-3 font-medium text-center">
                             {r}
@@ -336,7 +336,7 @@ export default function Settings() {
                     <tbody>
                       {PERMISSION_KEYS.map((perm) => (
                         <tr key={perm} className="border-b border-surface-line last:border-b-0">
-                          <td className="px-5 py-3 text-cream-faint sticky left-0 bg-surface whitespace-nowrap">
+                          <td className="px-3 sm:px-5 py-3 text-cream-faint sticky left-0 bg-surface whitespace-nowrap">
                             {PERMISSION_LABELS[perm]}
                           </td>
                           {Object.keys(roles).map((r) => (

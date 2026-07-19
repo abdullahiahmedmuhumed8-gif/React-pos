@@ -54,12 +54,30 @@ html, body, #root {
   height: 100%;
 }
 
+html {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
+  overflow-x: hidden;
   background-color: var(--color-ink);
   color: var(--color-cream);
   font-family: var(--font-body);
+  font-size: 15px;
   -webkit-font-smoothing: antialiased;
+}
+
+@media (min-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
 }
 
 /* Ticket / stub notches used on order + receipt cards */

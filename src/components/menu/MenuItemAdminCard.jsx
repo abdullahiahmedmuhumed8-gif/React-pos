@@ -3,7 +3,7 @@ import { Pencil, Trash2, Eye, EyeOff } from "lucide-react";
 export default function MenuItemAdminCard({ item, onEdit, onDelete, onToggleAvailability }) {
   return (
     <div
-      className={`group relative rounded-xl border p-4 flex flex-col gap-3 transition-colors ${
+      className={`group relative rounded-xl border p-3 sm:p-4 flex flex-col gap-2 sm:gap-3 transition-colors ${
         item.available
           ? "border-surface-line bg-surface"
           : "border-surface-line bg-surface/50"
@@ -40,21 +40,21 @@ export default function MenuItemAdminCard({ item, onEdit, onDelete, onToggleAvai
         <button
           onClick={() => onToggleAvailability(item.id)}
           title={item.available ? "Mark unavailable" : "Mark available"}
-          className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs text-cream-faint hover:text-cream hover:bg-surface-raised transition-colors"
+          className="flex-1 flex items-center justify-center gap-1.5 py-2 sm:py-1.5 rounded-lg text-xs text-cream-faint hover:text-cream hover:bg-surface-raised transition-colors"
         >
           {item.available ? <Eye size={14} /> : <EyeOff size={14} />}
         </button>
         <button
           onClick={() => onEdit(item)}
           title="Edit item"
-          className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs text-cream-faint hover:text-turmeric-soft hover:bg-surface-raised transition-colors"
+          className="flex-1 flex items-center justify-center gap-1.5 py-2 sm:py-1.5 rounded-lg text-xs text-cream-faint hover:text-turmeric-soft hover:bg-surface-raised transition-colors"
         >
           <Pencil size={14} />
         </button>
         <button
           onClick={() => onDelete(item)}
           title="Delete item"
-          className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs text-cream-faint hover:text-chili-soft hover:bg-surface-raised transition-colors"
+          className="flex-1 flex items-center justify-center gap-1.5 py-2 sm:py-1.5 rounded-lg text-xs text-cream-faint hover:text-chili-soft hover:bg-surface-raised transition-colors"
         >
           <Trash2 size={14} />
         </button>

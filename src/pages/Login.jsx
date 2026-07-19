@@ -80,7 +80,7 @@ export default function Login() {
       </div>
 
       {/* Login panel */}
-      <div className="flex-1 flex items-center justify-center px-6 py-12">
+      <div className="flex-1 flex items-center justify-center px-4 sm:px-6 py-10 sm:py-12">
         <div className="w-full max-w-sm">
           <div className="lg:hidden mb-10 text-center">
             <p className="font-display text-2xl font-semibold text-cream tracking-tight">

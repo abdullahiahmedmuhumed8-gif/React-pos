@@ -59,13 +59,13 @@ export default function Inventory() {
   };
 
   return (
-    <div className="flex bg-ink min-h-screen">
+    <div className="flex flex-col md:flex-row bg-ink min-h-screen">
       <Sidebar />
 
       <div className="flex-1 min-w-0 flex flex-col">
         <Topbar title="Inventory" subtitle="Stock levels, suppliers & purchase history" />
 
-        <main className="flex-1 min-w-0 px-6 md:px-8 py-6 overflow-y-auto">
+        <main className="flex-1 min-w-0 px-4 sm:px-6 md:px-8 py-4 sm:py-6 overflow-y-auto">
           {error && (
             <div className="flex items-center gap-3 rounded-lg border border-chili/40 bg-chili/10 px-4 py-3 mb-6">
               <AlertTriangle size={16} className="text-chili-soft shrink-0" />
@@ -104,14 +104,14 @@ export default function Inventory() {
                 Items without a stock count aren't tracked. Set an initial quantity with "Stock in" to start
                 tracking any menu item.
               </p>
-              <div className="rounded-xl border border-surface-line bg-surface overflow-hidden">
-                <table className="w-full text-sm">
+              <div className="rounded-xl border border-surface-line bg-surface overflow-x-auto">
+                <table className="w-full min-w-[480px] text-sm">
                   <thead>
                     <tr className="border-b border-surface-line text-left text-xs uppercase tracking-wide text-cream-faint">
-                      <th className="px-5 py-3 font-medium">Item</th>
-                      <th className="px-5 py-3 font-medium">Stock</th>
-                      <th className="px-5 py-3 font-medium hidden sm:table-cell">Low stock at</th>
-                      <th className="px-5 py-3 font-medium text-right">Actions</th>
+                      <th className="px-3 sm:px-5 py-3 font-medium">Item</th>
+                      <th className="px-3 sm:px-5 py-3 font-medium">Stock</th>
+                      <th className="px-3 sm:px-5 py-3 font-medium hidden sm:table-cell">Low stock at</th>
+                      <th className="px-3 sm:px-5 py-3 font-medium text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -122,13 +122,13 @@ export default function Inventory() {
                           lowStockIds.has(item.id) ? "bg-chili/5" : "hover:bg-surface-raised"
                         }`}
                       >
-                        <td className="px-5 py-3">
+                        <td className="px-3 sm:px-5 py-3">
                           <div className="flex items-center gap-2">
                             <span className="text-lg">{item.image}</span>
                             <span className="text-cream">{item.name}</span>
                           </div>
                         </td>
-                        <td className="px-5 py-3 font-mono">
+                        <td className="px-3 sm:px-5 py-3 font-mono">
                           {item.stock === undefined || item.stock === null ? (
                             <span className="text-cream-faint">Not tracked</span>
                           ) : (
@@ -137,22 +137,22 @@ export default function Inventory() {
                             </span>
                           )}
                         </td>
-                        <td className="px-5 py-3 text-cream-faint hidden sm:table-cell">
+                        <td className="px-3 sm:px-5 py-3 text-cream-faint hidden sm:table-cell">
                           {item.lowStockThreshold ?? DEFAULT_LOW_STOCK_THRESHOLD}
                         </td>
-                        <td className="px-5 py-3">
+                        <td className="px-3 sm:px-5 py-3">
                           <div className="flex items-center justify-end gap-1">
                             <button
                               onClick={() => setAdjustModal({ type: "in", item })}
                               title="Stock in"
-                              className="w-8 h-8 rounded-lg flex items-center justify-center text-cream-faint hover:text-cardamom-soft hover:bg-surface transition-colors"
+                              className="w-9 h-9 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-cream-faint hover:text-cardamom-soft hover:bg-surface transition-colors"
                             >
                               <ArrowUpCircle size={16} />
                             </button>
                             <button
                               onClick={() => setAdjustModal({ type: "out", item })}
                               title="Stock out"
-                              className="w-8 h-8 rounded-lg flex items-center justify-center text-cream-faint hover:text-chili-soft hover:bg-surface transition-colors"
+                              className="w-9 h-9 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-cream-faint hover:text-chili-soft hover:bg-surface transition-colors"
                             >
                               <ArrowDownCircle size={16} />
                             </button>
@@ -190,13 +190,13 @@ export default function Inventory() {
                         <div className="flex items-center gap-1">
                           <button
                             onClick={() => setSupplierModal(s)}
-                            className="w-7 h-7 rounded-md flex items-center justify-center text-cream-faint hover:text-turmeric-soft hover:bg-surface-raised transition-colors"
+                            className="w-8 h-8 sm:w-7 sm:h-7 rounded-md flex items-center justify-center text-cream-faint hover:text-turmeric-soft hover:bg-surface-raised transition-colors"
                           >
                             <Pencil size={13} />
                           </button>
                           <button
                             onClick={() => setPendingDeleteSupplier(s)}
-                            className="w-7 h-7 rounded-md flex items-center justify-center text-cream-faint hover:text-chili-soft hover:bg-surface-raised transition-colors"
+                            className="w-8 h-8 sm:w-7 sm:h-7 rounded-md flex items-center justify-center text-cream-faint hover:text-chili-soft hover:bg-surface-raised transition-colors"
                           >
                             <Trash2 size={13} />
                           </button>
@@ -213,15 +213,15 @@ export default function Inventory() {
           )}
 
           {tab === "history" && (
-            <div className="rounded-xl border border-surface-line bg-surface overflow-hidden">
-              <table className="w-full text-sm">
+            <div className="rounded-xl border border-surface-line bg-surface overflow-x-auto">
+              <table className="w-full min-w-[480px] text-sm">
                 <thead>
                   <tr className="border-b border-surface-line text-left text-xs uppercase tracking-wide text-cream-faint">
-                    <th className="px-5 py-3 font-medium">Item</th>
-                    <th className="px-5 py-3 font-medium">Qty</th>
-                    <th className="px-5 py-3 font-medium hidden sm:table-cell">Supplier</th>
-                    <th className="px-5 py-3 font-medium hidden md:table-cell">Cost</th>
-                    <th className="px-5 py-3 font-medium">Date</th>
+                    <th className="px-3 sm:px-5 py-3 font-medium">Item</th>
+                    <th className="px-3 sm:px-5 py-3 font-medium">Qty</th>
+                    <th className="px-3 sm:px-5 py-3 font-medium hidden sm:table-cell">Supplier</th>
+                    <th className="px-3 sm:px-5 py-3 font-medium hidden md:table-cell">Cost</th>
+                    <th className="px-3 sm:px-5 py-3 font-medium">Date</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -234,15 +234,15 @@ export default function Inventory() {
                   ) : (
                     purchaseHistory.map((m) => (
                       <tr key={m.id} className="border-b border-surface-line last:border-b-0">
-                        <td className="px-5 py-3 text-cream">{m.itemName}</td>
-                        <td className="px-5 py-3 font-mono text-cardamom-soft">+{m.qty}</td>
-                        <td className="px-5 py-3 text-cream-faint hidden sm:table-cell">
+                        <td className="px-3 sm:px-5 py-3 text-cream">{m.itemName}</td>
+                        <td className="px-3 sm:px-5 py-3 font-mono text-cardamom-soft">+{m.qty}</td>
+                        <td className="px-3 sm:px-5 py-3 text-cream-faint hidden sm:table-cell">
                           {suppliers.find((s) => s.id === m.supplierId)?.name || "—"}
                         </td>
-                        <td className="px-5 py-3 font-mono text-cream-faint hidden md:table-cell">
+                        <td className="px-3 sm:px-5 py-3 font-mono text-cream-faint hidden md:table-cell">
                           {m.unitCost ? formatMoney(m.unitCost * m.qty, settings.currency) : "—"}
                         </td>
-                        <td className="px-5 py-3 text-cream-faint">{formatDateTime(m.date)}</td>
+                        <td className="px-3 sm:px-5 py-3 text-cream-faint">{formatDateTime(m.date)}</td>
                       </tr>
                     ))
                   )}
